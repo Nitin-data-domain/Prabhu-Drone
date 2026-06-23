@@ -1,0 +1,7 @@
+django
+djangorestframework
+django-cors-headers
+django-mongodb-backend
+pymongo
+python-dotenv
+Pillow
