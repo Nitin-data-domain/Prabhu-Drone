@@ -42,8 +42,8 @@ const NAV_ITEMS = [
       columns: [
         {
           items: [
-            { label: 'School Training', desc: 'Drone education for schools & institutions', href: '/training#school' },
-            { label: 'Certification Program', desc: 'Professional UAV certification courses', href: '/training#certification' },
+            { label: 'School Training', desc: 'Drone education for schools & institutions', href: '/school-training' },
+            { label: 'Certification Program', desc: 'Professional UAV certification courses', href: '/training' },
           ],
         },
       ],

@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage';
 import DroneLabsPage from './pages/DroneLabsPage';
 import DronesPage from './pages/DronesPage';
 import TrainingPage from './pages/TrainingPage';
+import SchoolTrainingPage from './pages/SchoolTrainingPage';
 import ContactPage from './pages/ContactPage';
 import AboutPage from './pages/AboutPage';
 import PlacementsPage from './pages/PlacementsPage';
@@ -156,6 +157,7 @@ export default function App() {
         <Route path="/drones" element={<PublicLayout><DronesPage /></PublicLayout>} />
         <Route path="/uav-testing" element={<UAVTestingPage />} />
         <Route path="/training" element={<PublicLayout><TrainingPage /></PublicLayout>} />
+        <Route path="/school-training" element={<PublicLayout><SchoolTrainingPage /></PublicLayout>} />
         <Route path="/about" element={<PublicLayout><AboutPage /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
         <Route path="/placements" element={<PublicLayout><PlacementsPage /></PublicLayout>} />

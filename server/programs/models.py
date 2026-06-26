@@ -16,7 +16,17 @@ class Program(models.Model):
         ('advanced', 'Advanced'),
     ]
 
+    PROGRAM_TYPE_CHOICES = [
+        ('certificate', 'Certificate Program'),
+        ('school', 'School Training'),
+    ]
+
     title = models.CharField(max_length=200, verbose_name='Program Title')
+    program_type = models.CharField(
+        max_length=20, choices=PROGRAM_TYPE_CHOICES, default='certificate',
+        verbose_name='Program Type',
+        help_text='Choose whether this is a Certificate Program or School Training program'
+    )
     duration = models.CharField(max_length=50, verbose_name='Duration (e.g. 7 Days)')
     duration_hours = models.CharField(
         max_length=50, blank=True, verbose_name='Contact Hours (e.g. 56 Hours)'
@@ -40,6 +50,12 @@ class Program(models.Model):
     badge_color = models.CharField(
         max_length=20, default='#00b4d8', verbose_name='Badge Color (hex)',
         help_text='Hex color code for the program card badge'
+    )
+    seats = models.PositiveIntegerField(default=15, verbose_name='Total Seats')
+    enrolled = models.PositiveIntegerField(default=0, verbose_name='Enrolled Students')
+    next_batch = models.CharField(
+        max_length=100, blank=True, verbose_name='Next Batch Date',
+        help_text='e.g. July 5, 2026'
     )
     is_featured = models.BooleanField(default=False, verbose_name='Featured Program')
     is_active = models.BooleanField(default=True, verbose_name='Published')

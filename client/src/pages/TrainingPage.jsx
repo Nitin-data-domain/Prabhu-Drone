@@ -1,38 +1,58 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { HoveringDrone, FlyingDrone } from '../components/DroneAnimations';
 
 const navH = 72;
 
-const PROGRAMS = [
+/* Default programs shown while API is loading or unavailable */
+const DEFAULT_PROGRAMS = [
   {
-    id: '7day', badge: 'Foundation', title: '7-Day Certificate', duration: '7 Days · 56 Hours', price: '₹8,500',
-    audience: 'Complete beginners', color: 'var(--cyan-500)',
-    topics: ['UAV Aerodynamics & Theory', 'Safety Regulations & DGCA Basics', 'Pre-flight Checks & Maintenance', 'Supervised Field Flights', 'Emergency Procedures', 'Certificate Exam'],
-    desc: 'Designed for complete beginners — covers UAV theory, safety regulations, and supervised flight practice in a one-week intensive format.',
+    id: '7day', badge: 'Foundation', title: '7-Day Certificate', duration: '7 Days', duration_hours: '56 Hours', base_price: '8,500',
+    level: 'foundation',
+    highlights: ['UAV Aerodynamics & Theory', 'Safety Regulations & DGCA Basics', 'Pre-flight Checks & Maintenance', 'Supervised Field Flights', 'Emergency Procedures', 'Certificate Exam'],
+    description: 'Designed for complete beginners — covers UAV theory, safety regulations, and supervised flight practice in a one-week intensive format.',
   },
   {
-    id: '15day', badge: 'Professional', title: '15-Day Certificate', duration: '15 Days · 120 Hours', price: '₹18,000',
-    audience: 'Career-focused professionals', featured: true, color: 'var(--navy-700)',
-    topics: ['Advanced Flight Techniques', 'Drone Mapping & Photogrammetry', 'Aerial Photography/Videography', 'GCS Software Operation', 'Payload Integration', 'Industry Case Studies', 'Placement Assistance'],
-    desc: 'Advanced techniques, drone mapping, aerial photography, and GCS software for a career in the UAV industry.',
+    id: '15day', badge: 'Professional', title: '15-Day Certificate', duration: '15 Days', duration_hours: '120 Hours', base_price: '18,000',
+    level: 'intermediate', is_featured: true,
+    highlights: ['Advanced Flight Techniques', 'Drone Mapping & Photogrammetry', 'Aerial Photography/Videography', 'GCS Software Operation', 'Payload Integration', 'Industry Case Studies', 'Placement Assistance'],
+    description: 'Advanced techniques, drone mapping, aerial photography, and GCS software for a career in the UAV industry.',
   },
   {
-    id: 'diploma', badge: 'Advanced', title: 'Diploma in UAV Engineering', duration: '6 Months · 600+ Hours', price: '₹65,000',
-    audience: 'Engineers & researchers', color: 'var(--navy-700)',
-    topics: ['UAV Mechanical Design', 'Embedded Systems & Avionics', 'Propulsion Engineering', 'AI/ML in Drones', 'Capstone Project Build', 'Industry Mentorship'],
-    desc: 'Full-stack UAV engineering — hardware design, avionics, embedded systems, and a mentored capstone project.',
+    id: 'diploma', badge: 'Advanced', title: 'Diploma in UAV Engineering', duration: '6 Months', duration_hours: '600+ Hours', base_price: '65,000',
+    level: 'advanced',
+    highlights: ['UAV Mechanical Design', 'Embedded Systems & Avionics', 'Propulsion Engineering', 'AI/ML in Drones', 'Capstone Project Build', 'Industry Mentorship'],
+    description: 'Full-stack UAV engineering — hardware design, avionics, embedded systems, and a mentored capstone project.',
   },
 ];
 
 const AUDIENCE = [
-  { id: 'school', iconD: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5', title: 'School Programs', desc: 'Introducing K-12 students to drone technology through hands-on STEM activities, drone kits, and basic flight concepts. Mapped to school curriculum.' },
+  { id: 'school', iconD: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5', title: 'School Programs', desc: 'Introducing K-12 students to drone technology through hands-on STEM activities, drone kits, and basic flight concepts. Mapped to school curriculum.', link: '/school-training' },
   { id: 'institution', iconD: 'M4 22V4c0-.5.2-1 .6-1.4C5 2.2 5.5 2 6 2h12c.5 0 1 .2 1.4.6.4.4.6.9.6 1.4v18M10 6h4M10 10h4M10 14h4M10 18h4', title: 'Institution Programs', desc: 'Comprehensive UAV engineering courses for college and university students integrating with B.E/B.Tech coursework and final-year projects.' },
   { id: 'corporate', iconD: 'M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16', title: 'Corporate Programs', desc: 'Customized workforce training for industries deploying drones in agriculture, inspection, logistics, and defence applications.' },
 ];
 
 export default function TrainingPage() {
-  const [active, setActive] = useState(null);
+  const [programs, setPrograms] = useState(DEFAULT_PROGRAMS);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPrograms = async () => {
+      try {
+        const res = await fetch('/api/programs/?type=certificate');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.length > 0) {
+            setPrograms(data);
+          }
+        }
+      } catch (err) {
+        // Use default programs on error
+      }
+      setLoading(false);
+    };
+    fetchPrograms();
+  }, []);
 
   return (
     <main style={{ paddingTop: navH }}>
@@ -44,14 +64,14 @@ export default function TrainingPage() {
               <div className="breadcrumb" style={{ marginBottom: '1.5rem' }}>
                 <Link to="/" style={{ color: 'rgba(255,255,255,0.5)' }}>Home</Link>
                 <span className="sep" style={{ color: 'rgba(255,255,255,0.25)' }}>/</span>
-                <span style={{ color: 'rgba(255,255,255,0.8)' }}>Training</span>
+                <span style={{ color: 'rgba(255,255,255,0.8)' }}>Certificate Programs</span>
               </div>
-              <p className="eyebrow" style={{ color: 'var(--cyan-400)', marginBottom: '0.875rem' }}>UAV Training Programs</p>
+              <p className="eyebrow" style={{ color: 'var(--cyan-400)', marginBottom: '0.875rem' }}>UAV Certification Programs</p>
               <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem,5vw,3.5rem)', fontWeight: 800, color: 'white', marginBottom: '1.25rem', letterSpacing: '-0.035em', lineHeight: 1.1 }}>
                 Training, Skill &<br />Entrepreneurship Development
               </h1>
               <p style={{ fontSize: '1.0625rem', color: 'rgba(255,255,255,0.7)', maxWidth: 560, lineHeight: 1.75, marginBottom: '2rem' }}>
-                Industry-oriented UAV training programs that equip students and professionals with practical expertise in drone technology and operations.
+                Industry-oriented UAV certification programs that equip students and professionals with practical expertise in drone technology and operations.
               </p>
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
                 <Link to="/contact"><button className="btn btn-accent">Enquire Now</button></Link>
@@ -72,34 +92,52 @@ export default function TrainingPage() {
           <div className="section-header reveal-fade-up">
             <p className="eyebrow" style={{ marginBottom: '0.75rem' }}>Our Courses</p>
             <h2 className="display-lg">Choose Your Learning Path</h2>
-            <p className="body-md" style={{ marginTop: '0.75rem' }}>Three structured programs for different stages of a UAV career.</p>
+            <p className="body-md" style={{ marginTop: '0.75rem' }}>Structured certification programs for different stages of a UAV career.</p>
           </div>
-          <div className="three-col">
-            {PROGRAMS.map((p, i) => (
-              <article key={p.id} id={p.id} className={`reveal-fade-up reveal-delay-${(i + 1) * 100}`} style={{ background: p.featured ? 'var(--navy-700)' : 'var(--white)', border: `1px solid ${p.featured ? 'var(--navy-600)' : 'var(--ink-100)'}`, borderRadius: 20, padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', boxShadow: p.featured ? '0 20px 60px rgba(30,53,128,0.2)' : '0 2px 12px rgba(0,0,0,0.04)', transform: p.featured ? 'scale(1.02)' : 'none', transition: 'box-shadow 0.2s' }}>
-                <span className="badge badge-cyan" style={p.featured ? { background: 'rgba(0,174,239,0.2)', color: 'var(--cyan-300)', border: '1px solid rgba(0,174,239,0.3)' } : {}}>{p.badge}</span>
-                <h3 style={{ fontSize: '1.375rem', fontWeight: 700, color: p.featured ? 'white' : 'var(--navy-700)', fontFamily: 'var(--font-display)' }}>{p.title}</h3>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', letterSpacing: '0.08em', color: p.featured ? 'rgba(255,255,255,0.5)' : 'var(--ink-400)' }}>{p.duration}</p>
-                <p style={{ fontSize: '0.875rem', color: p.featured ? 'rgba(255,255,255,0.7)' : 'var(--ink-500)', lineHeight: 1.7 }}>{p.desc}</p>
-                <div style={{ height: 1, background: p.featured ? 'rgba(255,255,255,0.1)' : 'var(--ink-100)' }} />
-                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  {p.topics.map((t) => (
-                    <li key={t} style={{ display: 'flex', gap: '0.625rem', fontSize: '0.8125rem', color: p.featured ? 'rgba(255,255,255,0.75)' : 'var(--ink-700)', alignItems: 'flex-start' }}>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-500)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><path d="M5 13l4 4L19 7" /></svg>
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-                <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <p style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', color: p.featured ? 'rgba(255,255,255,0.4)' : 'var(--ink-400)', marginBottom: 2 }}>STARTING FROM</p>
-                    <p style={{ fontSize: '1.5rem', fontWeight: 800, fontFamily: 'var(--font-display)', color: p.featured ? 'var(--cyan-300)' : 'var(--navy-700)' }}>{p.price}</p>
-                  </div>
-                  <Link to="/contact"><button className={`btn btn-sm ${p.featured ? 'btn-accent' : 'btn-primary'}`}>Enquire →</button></Link>
-                </div>
-              </article>
-            ))}
-          </div>
+
+          {loading ? (
+            <div style={{ textAlign: 'center', padding: '3rem', color: 'var(--ink-400)' }}>
+              <p>Loading programs...</p>
+            </div>
+          ) : (
+            <div className="three-col">
+              {programs.map((p, i) => {
+                const featured = p.is_featured;
+                const price = typeof p.base_price === 'number' ? `₹${Number(p.base_price).toLocaleString()}` : `₹${p.base_price}`;
+                const topics = Array.isArray(p.highlights) ? p.highlights : [];
+                const duration = p.duration_hours ? `${p.duration} · ${p.duration_hours}` : p.duration;
+                const badge = p.badge || (p.level === 'foundation' ? 'Foundation' : p.level === 'intermediate' ? 'Professional' : 'Advanced');
+                const audience = p.level === 'foundation' ? 'Complete beginners' : p.level === 'intermediate' ? 'Career-focused professionals' : 'Engineers & researchers';
+
+                return (
+                  <article key={p.id} id={p.id} className={`reveal-fade-up reveal-delay-${(i + 1) * 100}`} style={{ background: featured ? 'var(--navy-700)' : 'var(--white)', border: `1px solid ${featured ? 'var(--navy-600)' : 'var(--ink-100)'}`, borderRadius: 20, padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem', boxShadow: featured ? '0 20px 60px rgba(30,53,128,0.2)' : '0 2px 12px rgba(0,0,0,0.04)', transform: featured ? 'scale(1.02)' : 'none', transition: 'box-shadow 0.2s' }}>
+                    <span className="badge badge-cyan" style={featured ? { background: 'rgba(0,174,239,0.2)', color: 'var(--cyan-300)', border: '1px solid rgba(0,174,239,0.3)' } : {}}>{badge}</span>
+                    <h3 style={{ fontSize: '1.375rem', fontWeight: 700, color: featured ? 'white' : 'var(--navy-700)', fontFamily: 'var(--font-display)' }}>{p.title}</h3>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', letterSpacing: '0.08em', color: featured ? 'rgba(255,255,255,0.5)' : 'var(--ink-400)' }}>{duration}</p>
+                    <p style={{ fontSize: '0.875rem', color: featured ? 'rgba(255,255,255,0.7)' : 'var(--ink-500)', lineHeight: 1.7 }}>{p.description}</p>
+                    <div style={{ height: 1, background: featured ? 'rgba(255,255,255,0.1)' : 'var(--ink-100)' }} />
+                    {topics.length > 0 && (
+                      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        {topics.map((t) => (
+                          <li key={t} style={{ display: 'flex', gap: '0.625rem', fontSize: '0.8125rem', color: featured ? 'rgba(255,255,255,0.75)' : 'var(--ink-700)', alignItems: 'flex-start' }}>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-500)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><path d="M5 13l4 4L19 7" /></svg>
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <div>
+                        <p style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', letterSpacing: '0.1em', color: featured ? 'rgba(255,255,255,0.4)' : 'var(--ink-400)', marginBottom: 2 }}>STARTING FROM</p>
+                        <p style={{ fontSize: '1.5rem', fontWeight: 800, fontFamily: 'var(--font-display)', color: featured ? 'var(--cyan-300)' : 'var(--navy-700)' }}>{price}</p>
+                      </div>
+                      <Link to="/contact"><button className={`btn btn-sm ${featured ? 'btn-accent' : 'btn-primary'}`}>Enquire →</button></Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -118,7 +156,7 @@ export default function TrainingPage() {
                 </div>
                 <h3 style={{ fontSize: '1.125rem', fontWeight: 700, color: 'var(--navy-700)', marginBottom: '0.75rem', fontFamily: 'var(--font-display)' }}>{a.title}</h3>
                 <p style={{ fontSize: '0.9rem', color: 'var(--ink-500)', lineHeight: 1.7, marginBottom: '1.5rem' }}>{a.desc}</p>
-                <Link to="/contact"><button className="btn btn-outline btn-sm">Learn More</button></Link>
+                <Link to={a.link || '/contact'}><button className="btn btn-outline btn-sm">Learn More</button></Link>
               </div>
             ))}
           </div>

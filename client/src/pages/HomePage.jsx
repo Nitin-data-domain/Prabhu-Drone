@@ -405,32 +405,11 @@ function InteractiveEcosystem() {
       heading: 'Turnkey UAV Services & Infrastructure',
       desc: 'Empowering institutions and enterprises with comprehensive, end-to-end drone solutions.',
       bg: 'linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)',
-      top: '100px',
       cards: [
-        {
-          title: 'Drone Lab Setup',
-          desc: 'Complete laboratory setup with diagnostic test benches and workbench systems for educational institutions.',
-          href: '/drone-labs',
-          img: '/drone-shots/lab-interior.png'
-        },
-        {
-          title: 'UAV Consulting & R&D',
-          desc: 'Expert consultancy for establishing custom UAV test procedures, prototyping systems, and regulatory setups.',
-          href: '/about',
-          img: '/drone-shots/students-drone.png'
-        },
-        {
-          title: 'Custom Integration',
-          desc: 'Custom payload, avionics integration, and software flashing tailored to specific enterprise requirements.',
-          href: '/drone-labs#integration',
-          img: '/drone-shots/campus-training.png'
-        },
-        {
-          title: 'Maintenance & Support',
-          desc: 'Full lifecycle support, including propulsion calibration, hardware debugging, and routine UAV health audits.',
-          href: '/contact',
-          img: '/drone-shots/drone-flying-5.png'
-        }
+        { title: 'Drone Lab Setup', desc: 'Complete laboratory setup with diagnostic test benches and workbench systems for educational institutions.', href: '/drone-labs', img: '/drone-shots/lab-interior.png' },
+        { title: 'UAV Consulting & R&D', desc: 'Expert consultancy for establishing custom UAV test procedures, prototyping systems, and regulatory setups.', href: '/about', img: '/drone-shots/students-drone.png' },
+        { title: 'Custom Integration', desc: 'Custom payload, avionics integration, and software flashing tailored to specific enterprise requirements.', href: '/drone-labs#integration', img: '/drone-shots/campus-training.png' },
+        { title: 'Maintenance & Support', desc: 'Full lifecycle support, including propulsion calibration, hardware debugging, and routine UAV health audits.', href: '/contact', img: '/drone-shots/drone-flying-5.png' },
       ]
     },
     {
@@ -438,32 +417,11 @@ function InteractiveEcosystem() {
       heading: 'Precision-Engineered UAV Products',
       desc: 'Cutting-edge drone platforms, test equipment, and components built to aerospace standards.',
       bg: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)',
-      top: '120px',
       cards: [
-        {
-          title: 'FPV Drone Systems',
-          desc: 'Aerodynamic carbon fiber FPV drones featuring digital link integration and high-efficiency BLDC motors.',
-          href: '/shop?cat=fpv',
-          img: '/drone-shots/fpv-racing.png'
-        },
-        {
-          title: 'Surveillance UAVs',
-          desc: 'Long-endurance quadcopters and hexacopters equipped with dual-axis 4K gimbal cameras and encrypted link.',
-          href: '/shop?cat=surveillance',
-          img: '/drone-shots/surveillance-shot.png'
-        },
-        {
-          title: 'Testing Equipment',
-          desc: 'Professional propulsion testing stands, vibration analyzers, and laser prop balancers for R&D labs.',
-          href: '/shop?cat=propulsion-test',
-          img: '/drone-shots/drone-flying-1.png'
-        },
-        {
-          title: 'Drone Components',
-          desc: 'Premium grade brushless motors, 4-in-1 ESCs, flight controllers, and carbon fiber propeller blades.',
-          href: '/shop?cat=components',
-          img: '/drone-shots/hero-drone.png'
-        }
+        { title: 'FPV Drone Systems', desc: 'Aerodynamic carbon fiber FPV drones featuring digital link integration and high-efficiency BLDC motors.', href: '/shop?cat=fpv', img: '/drone-shots/fpv-racing.png' },
+        { title: 'Surveillance UAVs', desc: 'Long-endurance quadcopters and hexacopters equipped with dual-axis 4K gimbal cameras and encrypted link.', href: '/shop?cat=surveillance', img: '/drone-shots/surveillance-shot.png' },
+        { title: 'Testing Equipment', desc: 'Professional propulsion testing stands, vibration analyzers, and laser prop balancers for R&D labs.', href: '/shop?cat=propulsion-test', img: '/drone-shots/drone-flying-1.png' },
+        { title: 'Drone Components', desc: 'Premium grade brushless motors, 4-in-1 ESCs, flight controllers, and carbon fiber propeller blades.', href: '/shop?cat=components', img: '/drone-shots/hero-drone.png' },
       ]
     },
     {
@@ -471,40 +429,50 @@ function InteractiveEcosystem() {
       heading: 'Industry-Ready Academy & Training',
       desc: 'Rigorous hands-on programs bridging the gap between theory and actual drone pilot/engineering careers.',
       bg: 'linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 100%)',
-      top: '140px',
       cards: [
-        {
-          title: 'Foundation Program',
-          desc: '7-day introductory program covering basics of aerodynamics, simulator training, and safe pilot maneuvers.',
-          href: '/training',
-          img: '/drone-shots/drone-flying-2.png'
-        },
-        {
-          title: 'Professional Program',
-          desc: '15-day certified program featuring advanced commercial mission planning, mapping, and crop monitoring.',
-          href: '/training',
-          img: '/drone-shots/agriculture-shot.png'
-        },
-        {
-          title: 'UAV Engineering Diploma',
-          desc: 'Comprehensive 6-month curriculum covering drone assembly, soldering, calibration, testing, and debugging.',
-          href: '/training',
-          img: '/drone-shots/drone-flying-3.png'
-        },
-        {
-          title: 'Corporate Workshops',
-          desc: 'Tailored on-site or off-site training sessions for enterprises deploying drones for industrial inspections.',
-          href: '/contact',
-          img: '/drone-shots/drone-flying-4.png'
-        }
+        { title: 'Foundation Program', desc: '7-day introductory program covering basics of aerodynamics, simulator training, and safe pilot maneuvers.', href: '/training', img: '/drone-shots/drone-flying-2.png' },
+        { title: 'Professional Program', desc: '15-day certified program featuring advanced commercial mission planning, mapping, and crop monitoring.', href: '/training', img: '/drone-shots/agriculture-shot.png' },
+        { title: 'UAV Engineering Diploma', desc: 'Comprehensive 6-month curriculum covering drone assembly, soldering, calibration, testing, and debugging.', href: '/training', img: '/drone-shots/drone-flying-3.png' },
+        { title: 'Corporate Workshops', desc: 'Tailored on-site or off-site training sessions for enterprises deploying drones for industrial inspections.', href: '/contact', img: '/drone-shots/drone-flying-4.png' },
       ]
     }
   ];
 
+  const [current, setCurrent] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const timerRef = useRef(null);
+  const DURATION = 8000;
+  const count = tabs.length;
+
+  const goTo = useCallback((idx) => {
+    setCurrent(idx);
+    setProgress(0);
+  }, []);
+
+  const next = useCallback(() => goTo((current + 1) % count), [current, count, goTo]);
+  const prev = useCallback(() => goTo((current - 1 + count) % count), [current, count, goTo]);
+
+  useEffect(() => {
+    const step = 50;
+    let elapsed = 0;
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      elapsed += step;
+      setProgress(Math.min(elapsed / DURATION, 1));
+      if (elapsed >= DURATION) {
+        elapsed = 0;
+        setProgress(0);
+        setCurrent(prev => (prev + 1) % count);
+      }
+    }, step);
+    return () => clearInterval(timerRef.current);
+  }, [current, count]);
+
+  const tab = tabs[current];
+
   return (
     <section style={{ background: 'var(--surface)', borderBottom: '1px solid var(--ink-100)' }}>
       <div className="container" style={{ paddingTop: '6rem', paddingBottom: '4rem' }}>
-        {/* Section Header */}
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <p className="eyebrow" style={{ color: 'var(--cyan-600)', marginBottom: '0.75rem' }}>Our Ecosystem</p>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem,3.5vw,2.75rem)', fontWeight: 800, color: 'var(--navy-900)', letterSpacing: '-0.025em', marginBottom: '1.25rem' }}>
@@ -514,237 +482,94 @@ function InteractiveEcosystem() {
             We provide specialized drone services, cutting-edge products, and industry-oriented academy programs.
           </p>
         </div>
+
+        {/* Tab Buttons */}
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
+          {tabs.map((t, i) => (
+            <button key={t.label} onClick={() => goTo(i)} style={{
+              padding: '0.5rem 1.5rem', borderRadius: '100px', border: '1.5px solid',
+              borderColor: i === current ? 'var(--navy-700)' : 'var(--ink-200)',
+              background: i === current ? 'var(--navy-700)' : 'transparent',
+              color: i === current ? 'white' : 'var(--ink-600)',
+              fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '0.875rem',
+              cursor: 'pointer', transition: 'all 0.25s ease',
+            }}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Progress Bar */}
+        <div style={{ maxWidth: '400px', margin: '0 auto 2.5rem', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          {tabs.map((_, i) => (
+            <div key={i} style={{ flex: 1, height: '4px', borderRadius: '100px', background: 'var(--ink-200)', position: 'relative', overflow: 'hidden', cursor: 'pointer' }} onClick={() => goTo(i)}>
+              <div style={{
+                position: 'absolute', top: 0, left: 0, bottom: 0, borderRadius: '100px',
+                background: i === current ? 'linear-gradient(90deg, var(--cyan-500), var(--navy-600))' : i < current ? 'var(--navy-600)' : 'transparent',
+                width: i === current ? `${progress * 100}%` : (i < current ? '100%' : '0%'),
+                transition: i === current ? 'none' : 'width 0.3s ease',
+              }} />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Stacking Cards Container */}
-      <div className="stacking-cards-container" style={{ position: 'relative' }}>
-        {tabs.map((tab, idx) => (
-          <EcosystemStickyCard key={tab.label} tab={tab} idx={idx} totalTabs={tabs.length} />
-        ))}
+      {/* Slide Content */}
+      <div style={{ maxWidth: '1280px', marginLeft: 'auto', marginRight: 'auto', paddingBottom: '4rem' }}>
+        <div key={current} className="eco-slide-enter" style={{
+          background: tab.bg, borderRadius: '24px', padding: '3rem',
+          boxShadow: '0 12px 48px rgba(8,15,43,0.1)', border: '1px solid rgba(8,15,43,0.06)',
+          position: 'relative', overflow: 'hidden',
+        }}>
+          <div style={{ position: 'absolute', inset: 0, borderRadius: '24px', backgroundImage: 'radial-gradient(rgba(8,15,43,0.04) 1px, transparent 0)', backgroundSize: '24px 24px', opacity: 0.4, pointerEvents: 'none' }} />
+          <div style={{ position: 'relative', zIndex: 2, marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
+            <div>
+              <div style={{ background: 'rgba(8,15,43,0.05)', border: '1px solid rgba(8,15,43,0.1)', display: 'inline-flex', borderRadius: '100px', padding: '0.25rem 0.875rem', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--navy-700)', fontWeight: 700, marginBottom: '1rem' }}>
+                {current + 1} / {count}
+              </div>
+              <h3 style={{ color: 'var(--navy-900)', fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem,3vw,2.25rem)', fontWeight: 800, letterSpacing: '-0.02em', marginBottom: '0.5rem', lineHeight: 1.2 }}>{tab.heading}</h3>
+              <p style={{ color: 'var(--ink-700)', fontSize: '1rem', maxWidth: '640px', lineHeight: 1.6 }}>{tab.desc}</p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button onClick={prev} aria-label="Previous" style={{ width: 40, height: 40, borderRadius: '50%', border: '1.5px solid var(--ink-200)', background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.2s' }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy-700)" strokeWidth="2.5" strokeLinecap="round"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
+              <button onClick={next} aria-label="Next" style={{ width: 40, height: 40, borderRadius: '50%', border: '1.5px solid var(--ink-200)', background: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'all 0.2s' }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--navy-700)" strokeWidth="2.5" strokeLinecap="round"><path d="M9 18l6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.5rem', position: 'relative', zIndex: 2 }} className="ecosystem-grid">
+            {tab.cards.map((card) => (
+              <Link to={card.href} key={card.title} style={{ background: 'var(--white)', borderRadius: '18px', padding: '1.5rem', display: 'flex', flexDirection: 'column', textDecoration: 'none', transition: 'all 0.3s cubic-bezier(0.4,0,0.2,1)', boxShadow: '0 8px 24px rgba(8,15,43,0.04)', border: '1px solid rgba(8,15,43,0.06)', cursor: 'pointer' }} className="ecosystem-card">
+                <div style={{ height: '130px', background: 'var(--surface)', borderRadius: '12px', marginBottom: '1.25rem', overflow: 'hidden', border: '1px solid var(--ink-100)' }}>
+                  <img src={card.img} alt={card.title} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.4s ease' }} className="card-image" />
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem', gap: '0.5rem' }}>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy-900)', fontFamily: 'var(--font-display)', margin: 0, lineHeight: 1.3 }}>{card.title}</h4>
+                  <span className="arrow-circle" style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'var(--surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--navy-700)', fontWeight: 'bold', fontSize: '0.9rem', transition: 'all 0.25s ease' }}>→</span>
+                </div>
+                <p style={{ fontSize: '0.8125rem', color: 'var(--ink-500)', lineHeight: 1.6, margin: '0 0 1.25rem 0', flexGrow: 1 }}>{card.desc}</p>
+                <span className="explore-link" style={{ fontSize: '0.8125rem', fontWeight: 700, color: 'var(--cyan-600)', display: 'flex', alignItems: 'center', gap: '4px', marginTop: 'auto', transition: 'all 0.2s' }}>Learn More</span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
 
       <style>{`
-        .stacking-cards-container {
-          position: relative;
+        .eco-slide-enter { animation: ecoSlideIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+        @keyframes ecoSlideIn {
+          from { opacity: 0; transform: translateY(20px) scale(0.98); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .stacking-card-spacer {
-          position: relative;
-        }
-        .ecosystem-card:hover {
-          transform: translateY(-6px) !important;
-          box-shadow: 0 20px 40px rgba(8,15,43,0.12) !important;
-          border-color: var(--cyan-300) !important;
-        }
-        .ecosystem-card:hover .card-image {
-          transform: scale(1.06);
-        }
-        .ecosystem-card:hover .arrow-circle {
-          background: var(--cyan-600) !important;
-          color: white !important;
-          transform: translateX(3px);
-        }
-        .ecosystem-card:hover .explore-link {
-          color: var(--navy-700) !important;
-        }
-        @media (max-width: 768px) {
-          .ecosystem-grid {
-            grid-template-columns: 1fr !important;
-          }
-          .ecosystem-sticky-card {
-            position: relative !important;
-            top: 0 !important;
-            transform: none !important;
-          }
-          .stacking-card-spacer {
-            height: auto !important;
-          }
-        }
+        .ecosystem-card:hover { transform: translateY(-6px) !important; box-shadow: 0 20px 40px rgba(8,15,43,0.12) !important; border-color: var(--cyan-300) !important; }
+        .ecosystem-card:hover .card-image { transform: scale(1.06); }
+        .ecosystem-card:hover .arrow-circle { background: var(--cyan-600) !important; color: white !important; transform: translateX(3px); }
+        .ecosystem-card:hover .explore-link { color: var(--navy-700) !important; }
+        @media (max-width: 768px) { .ecosystem-grid { grid-template-columns: 1fr !important; } }
       `}</style>
     </section>
-  );
-}
-
-function EcosystemStickyCard({ tab, idx, totalTabs }) {
-  return (
-    <div
-      style={{
-        position: 'sticky',
-        top: `${90 + idx * 40}px`,
-        background: tab.bg,
-        borderRadius: '24px',
-        padding: '3.5rem 3rem',
-        boxShadow: '0 -10px 40px rgba(8,15,43,0.08), 0 24px 48px rgba(8,15,43,0.14)',
-        border: '1px solid rgba(8,15,43,0.06)',
-        boxSizing: 'border-box',
-        zIndex: idx + 1,
-        maxWidth: '1280px',
-        marginLeft: 'auto',
-        marginRight: 'auto',
-        marginBottom: idx < totalTabs - 1 ? '75vh' : '4rem',
-      }}
-      className="ecosystem-sticky-card"
-    >
-      {/* Subtle Grid Accent Background */}
-      <div style={{
-        position: 'absolute',
-        inset: 0,
-        borderRadius: '24px',
-        backgroundImage: 'radial-gradient(rgba(8, 15, 43, 0.04) 1px, transparent 0)',
-        backgroundSize: '24px 24px',
-        opacity: 0.4,
-        pointerEvents: 'none'
-      }} />
-
-      {/* Slide Header */}
-      <div style={{ position: 'relative', zIndex: 2, marginBottom: '2.5rem' }}>
-        <div style={{
-          background: 'rgba(8, 15, 43, 0.05)',
-          border: '1px solid rgba(8, 15, 43, 0.1)',
-          display: 'inline-flex',
-          borderRadius: '100px',
-          padding: '0.25rem 0.875rem',
-          fontSize: '0.75rem',
-          fontFamily: 'var(--font-mono)',
-          color: 'var(--navy-700)',
-          fontWeight: 700,
-          marginBottom: '1rem',
-          backdropFilter: 'blur(4px)'
-        }}>
-          {idx + 1} / {totalTabs}
-        </div>
-        <h3 style={{
-          color: 'var(--navy-900)',
-          fontFamily: 'var(--font-display)',
-          fontSize: 'clamp(1.5rem, 3vw, 2.25rem)',
-          fontWeight: 800,
-          letterSpacing: '-0.02em',
-          marginBottom: '0.5rem',
-          lineHeight: 1.2
-        }}>
-          {tab.heading}
-        </h3>
-        <p style={{
-          color: 'var(--ink-700)',
-          fontSize: '1rem',
-          maxWidth: '640px',
-          lineHeight: 1.6
-        }}>
-          {tab.desc}
-        </p>
-      </div>
-
-      {/* Cards Grid */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-        gap: '1.5rem',
-        position: 'relative',
-        zIndex: 2
-      }} className="ecosystem-grid">
-        {tab.cards.map((card) => (
-          <Link
-            to={card.href}
-            key={card.title}
-            style={{
-              background: 'var(--white)',
-              borderRadius: '18px',
-              padding: '1.5rem',
-              display: 'flex',
-              flexDirection: 'column',
-              textDecoration: 'none',
-              transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-              boxShadow: '0 8px 24px rgba(8,15,43,0.04)',
-              border: '1px solid rgba(8,15,43,0.06)',
-              cursor: 'pointer',
-            }}
-            className="ecosystem-card"
-          >
-            {/* Image Box */}
-            <div style={{
-              height: '130px',
-              background: 'var(--surface)',
-              borderRadius: '12px',
-              marginBottom: '1.25rem',
-              position: 'relative',
-              overflow: 'hidden',
-              border: '1px solid var(--ink-100)'
-            }}>
-              <img
-                src={card.img}
-                alt={card.title}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  transition: 'transform 0.4s ease'
-                }}
-                className="card-image"
-              />
-            </div>
-
-            {/* Card Title & Arrow Row */}
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginBottom: '0.5rem',
-              gap: '0.5rem'
-            }}>
-              <h4 style={{
-                fontSize: '1rem',
-                fontWeight: 700,
-                color: 'var(--navy-900)',
-                fontFamily: 'var(--font-display)',
-                margin: 0,
-                lineHeight: 1.3
-              }}>
-                {card.title}
-              </h4>
-              <span className="arrow-circle" style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '50%',
-                background: 'var(--surface)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--navy-700)',
-                fontWeight: 'bold',
-                fontSize: '0.9rem',
-                transition: 'all 0.25s ease'
-              }}>
-                →
-              </span>
-            </div>
-
-            {/* Description */}
-            <p style={{
-              fontSize: '0.8125rem',
-              color: 'var(--ink-500)',
-              lineHeight: 1.6,
-              margin: '0 0 1.25rem 0',
-              flexGrow: 1
-            }}>
-              {card.desc}
-            </p>
-
-            {/* Explore Link */}
-            <span className="explore-link" style={{
-              fontSize: '0.8125rem',
-              fontWeight: 700,
-              color: 'var(--cyan-600)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              marginTop: 'auto',
-              transition: 'all 0.2s'
-            }}>
-              Learn More
-            </span>
-          </Link>
-        ))}
-      </div>
-    </div>
   );
 }
 
