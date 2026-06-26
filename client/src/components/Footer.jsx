@@ -91,11 +91,18 @@ export default function Footer() {
             </div>
             <div>
               <p style={{ fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-mono)', marginBottom: '0.375rem' }}>PHONE</p>
-              <a href="tel:+919876543210" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)', transition: 'color 0.15s' }}
-                onMouseEnter={(e) => (e.target.style.color = 'white')}
-                onMouseLeave={(e) => (e.target.style.color = 'rgba(255,255,255,0.7)')}>
-                +91 98765 43210
-              </a>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                <a href="tel:+918979136222" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)', transition: 'color 0.15s', textDecoration: 'none' }}
+                  onMouseEnter={(e) => (e.target.style.color = 'white')}
+                  onMouseLeave={(e) => (e.target.style.color = 'rgba(255,255,255,0.7)')}>
+                  +91 89791 36222
+                </a>
+                <a href="tel:01212992399" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)', transition: 'color 0.15s', textDecoration: 'none' }}
+                  onMouseEnter={(e) => (e.target.style.color = 'white')}
+                  onMouseLeave={(e) => (e.target.style.color = 'rgba(255,255,255,0.7)')}>
+                  0121-2992399 (Landline)
+                </a>
+              </div>
             </div>
             <div>
               <p style={{ fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-mono)', marginBottom: '0.375rem' }}>EMAIL</p>

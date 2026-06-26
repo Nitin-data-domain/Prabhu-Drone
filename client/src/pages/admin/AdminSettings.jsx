@@ -6,7 +6,7 @@ export default function AdminSettings() {
     siteName: 'Prabhu Drone',
     siteTagline: 'India\'s Premier UAV Innovation Hub',
     adminEmail: 'admin@prabhudrone.com',
-    supportPhone: '+91 98765 43210',
+    supportPhone: '+91 89791 36222',
     maintenanceMode: false,
     enableShop: true,
     currencySymbol: '₹',

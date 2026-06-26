@@ -20,8 +20,9 @@ function validate(f) {
 
 const CONTACT = [
   { label: 'Email', value: 'admissions@prabhudrone.in' },
-  { label: 'Phone', value: '+91 98765 43210' },
-  { label: 'WhatsApp', value: '+91 98765 43210' },
+  { label: 'Phone', value: '+91 89791 36222' },
+  { label: 'WhatsApp', value: '+91 89791 36222' },
+  { label: 'Landline', value: '0121-2992399' },
   { label: 'Office Hours', value: 'Mon – Sat, 9 AM – 6 PM IST' },
   { label: 'Location', value: 'Atrara, Hapur-Meerut, 245206' },
 ];
