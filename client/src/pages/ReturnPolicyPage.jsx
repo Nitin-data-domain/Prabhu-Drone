@@ -6,7 +6,7 @@ const SECTIONS = [
   { title: '3. Damaged or Defective Items', content: 'If you receive a damaged or defective product, contact us within 48 hours of delivery with photos. We will arrange a free pickup and replacement or full refund.' },
   { title: '4. Exchange Policy', content: 'Exchanges are available for the same product in a different variant/configuration, subject to availability. Price differences will be charged or refunded accordingly.' },
   { title: '5. Non-Returnable Items', content: 'The following items cannot be returned: opened filaments, used batteries, items with removed serial numbers, software/digital products, and items marked as "Final Sale".' },
-  { title: '6. How to Initiate a Return', content: 'Email returns@prabhudronerandd.in with your order ID, reason for return, and photos of the product. Our team will respond within 24 hours with return instructions and a shipping label.' },
+  { title: '6. How to Initiate a Return', content: 'Email returns@prabhudrone.com with your order ID, reason for return, and photos of the product. Our team will respond within 24 hours with return instructions and a shipping label.' },
 ];
 
 export default function ReturnPolicyPage() {
@@ -27,7 +27,7 @@ export default function ReturnPolicyPage() {
           </div>
         ))}
         <div style={{ borderTop: '1px solid var(--ink-100)', paddingTop: '2rem', marginTop: '2rem' }}>
-          <p className="body-sm">Contact our returns team at <a href="mailto:returns@prabhudronerandd.in" style={{ color: 'var(--cyan-600)' }}>returns@prabhudronerandd.in</a></p>
+          <p className="body-sm">Contact our returns team at <a href="mailto:returns@prabhudrone.com" style={{ color: 'var(--cyan-600)' }}>returns@prabhudrone.com</a></p>
         </div>
       </div>
     </div>

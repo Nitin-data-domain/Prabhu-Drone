@@ -142,7 +142,7 @@ export default function LeadForm() {
             {/* Contact details */}
             <div className="space-y-4">
               {[
-                { label: 'Email', value: 'admissions@prabhudrone.in' },
+                { label: 'Email', value: 'admissions@prabhudrone.com' },
                 { label: 'Phone', value: '+91 89791 36222' },
                 { label: 'Landline', value: '0121-2992399' },
                 { label: 'Location', value: 'Atrara, Hapur-Meerut, 245206' },

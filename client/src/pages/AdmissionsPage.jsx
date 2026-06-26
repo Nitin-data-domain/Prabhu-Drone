@@ -19,7 +19,7 @@ function validate(f) {
 }
 
 const CONTACT = [
-  { label: 'Email', value: 'admissions@prabhudrone.in' },
+  { label: 'Email', value: 'admissions@prabhudrone.com' },
   { label: 'Phone', value: '+91 89791 36222' },
   { label: 'WhatsApp', value: '+91 89791 36222' },
   { label: 'Landline', value: '0121-2992399' },

@@ -106,10 +106,10 @@ export default function Footer() {
             </div>
             <div>
               <p style={{ fontSize: '0.68rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)', fontFamily: 'var(--font-mono)', marginBottom: '0.375rem' }}>EMAIL</p>
-              <a href="mailto:info@prabhudronerandd.in" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)', transition: 'color 0.15s' }}
+              <a href="mailto:info@prabhudrone.com" style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)', transition: 'color 0.15s' }}
                 onMouseEnter={(e) => (e.target.style.color = 'white')}
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255,255,255,0.7)')}>
-                info@prabhudronerandd.in
+                info@prabhudrone.com
               </a>
             </div>
           </div>

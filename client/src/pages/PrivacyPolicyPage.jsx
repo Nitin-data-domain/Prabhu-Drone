@@ -6,7 +6,7 @@ const SECTIONS = [
   { title: '3. Data Protection & Security', content: 'We implement industry-standard technical and organizational security measures to protect your personal data against unauthorized access, loss, alteration, or disclosure. All transaction information is encrypted using SSL/TLS technology.' },
   { title: '4. Cookies & Tracking Technologies', content: 'We use cookies and similar tracking technologies to enhance your browsing experience, analyze website traffic, and understand user behavior. You can control cookie preferences through your browser settings.' },
   { title: '5. Information Sharing & Disclosure', content: 'We do not sell, trade, or rent your personal information to third parties. We may share information with trusted third-party service providers (like payment processors and shipping partners) solely to perform services on our behalf.' },
-  { title: '6. Your Rights', content: 'You have the right to access, correct, or request the deletion of your personal information. You can manage your account details online or contact us at privacy@prabhudronerandd.in to exercise these rights.' },
+  { title: '6. Your Rights', content: 'You have the right to access, correct, or request the deletion of your personal information. You can manage your account details online or contact us at privacy@prabhudrone.com to exercise these rights.' },
   { title: '7. Updates to this Policy', content: 'We may update this Privacy Policy from time to time. The latest version will always be posted on this page with the updated revision date.' },
 ];
 
@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
           </div>
         ))}
         <div style={{ borderTop: '1px solid var(--ink-100)', paddingTop: '2rem', marginTop: '2rem' }}>
-          <p className="body-sm">For questions regarding your privacy or data, contact us at <a href="mailto:privacy@prabhudronerandd.in" style={{ color: 'var(--cyan-600)' }}>privacy@prabhudronerandd.in</a></p>
+          <p className="body-sm">For questions regarding your privacy or data, contact us at <a href="mailto:privacy@prabhudrone.com" style={{ color: 'var(--cyan-600)' }}>privacy@prabhudrone.com</a></p>
         </div>
       </div>
     </div>

@@ -30,7 +30,7 @@ export default function TermsPage() {
           </div>
         ))}
         <div style={{ borderTop: '1px solid var(--ink-100)', paddingTop: '2rem', marginTop: '2rem' }}>
-          <p className="body-sm">For questions about these terms, contact us at <a href="mailto:legal@prabhudronerandd.in" style={{ color: 'var(--cyan-600)' }}>legal@prabhudronerandd.in</a></p>
+          <p className="body-sm">For questions about these terms, contact us at <a href="mailto:legal@prabhudrone.com" style={{ color: 'var(--cyan-600)' }}>legal@prabhudrone.com</a></p>
         </div>
       </div>
     </div>
